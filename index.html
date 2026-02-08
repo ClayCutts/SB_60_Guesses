@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Bowl LX Prop Bets Guesses</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background-color: #2e7d32;  /* Grass green color */
+            color: white;  
+        }
+        h1, h2 { color: #fff; text-align: center; }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .logos img {
+            width: 120px;
+            height: auto;
+        }
+        form { 
+            display: grid; 
+            gap: 15px; 
+            background-color: rgba(255, 255, 255, 0.92); 
+            padding: 25px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        label { 
+            font-weight: bold; 
+            color: #111; 
+            margin: 0;
+        }
+        input[type="text"] { 
+            padding: 8px; 
+            width: 100%; 
+            box-sizing: border-box; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+        }
+        button { 
+            padding: 12px; 
+            background-color: #006400;  
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+        button:hover { 
+            background-color: #004d00; 
+        }
+        #result { 
+            margin-top: 30px; 
+            border: 1px solid #ddd; 
+            padding: 20px; 
+            background-color: rgba(255, 255, 255, 0.95); 
+            border-radius: 10px; 
+            color: #111;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Super Bowl LX Prop Bets Submission</h1>
+        <p>Seahawks vs. Patriots – Enter your name and guesses below!</p>
+    </div>
+    
+    <div class="logos">
+        <img src="https://www.stickpng.com/assets/images/580b585b2edbce24c47b2b58.png" alt="Seattle Seahawks Logo">
+        <img src="https://www.stickpng.com/assets/images/580b585b2edbce24c47b2b3b.png" alt="New England Patriots Logo">
+    </div>
+
+    <form id="propForm">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" required>
+        
+        <label for="prop1">1. Coin Toss Result (Heads or Tails):</label>
+        <input type="text" id="prop1">
+        
+        <label for="prop2">2. Who will win the game (Seahawks or Patriots):</label>
+        <input type="text" id="prop2">
+        
+        <label for="prop3">3. Who will throw the most touchdowns? (Player Name or Tie):</label>
+        <input type="text" id="prop3">
+        
+        <label for="prop4">4. Super Bowl MVP (Player Name):</label>
+        <input type="text" id="prop4">
+        
+        <label for="prop5">5. First Touchdown Scorer (Player Name):</label>
+        <input type="text" id="prop5">
+        
+        <label for="prop6">6. Will the Seahawks Defense Score a Touchdown? (Yes or No):</label>
+        <input type="text" id="prop6">
+        
+        <label for="prop7">7. Kenneth Walker III Total Rushing + Receiving Yards (Over or Under 98.5):</label>
+        <input type="text" id="prop7">
+        
+        <label for="prop8">8. Drake Maye passing yards (Over or Under 220.5):</label>
+        <input type="text" id="prop8">
+        
+        <label for="prop9">9. Total Sacks in the Game (Over or Under 4.5):</label>
+        <input type="text" id="prop9">
+        
+        <label for="prop10">10. Will the winning team score more than 26.5 points (Yes or No):</label>
+        <input type="text" id="prop10">
+        
+        <label for="tiebreaker">Tie Breaker: Total points scored in the game (exact number):</label>
+        <input type="text" id="tiebreaker" placeholder="e.g., 48">
+        
+        <button type="submit">Submit Guesses</button>
+    </form>
+    
+    <div id="result"></div>
+    
+    <script>
+        // Define the questions array to match the form fields
+        const questions = [
+            "Coin Toss Result (Heads or Tails)",
+            "Who will win the game (Seahawks or Patriots)",
+            "Who will throw the most touchdowns? (Player Name or Tie)",
+            "Super Bowl MVP (Player Name)",
+            "First Touchdown Scorer (Player Name)",
+            "Will the Seahawks Defense Score a Touchdown? (Yes or No)",
+            "Kenneth Walker III Total Rushing + Receiving Yards (Over or Under 98.5)",
+            "Drake Maye passing yards (Over or Under 220.5)",
+            "Total Sacks in the Game (Over or Under 4.5)",
+            "Will the winning team score more than 26.5 points (Yes or No)"
+        ];
+
+        document.getElementById('propForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const timestamp = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }) + ' EST';
+            
+            let outputHTML = `<h2>Submission from ${name}</h2>`;
+            outputHTML += `<p><strong>Timestamp:</strong> ${timestamp}</p>`;
+            
+            for (let i = 0; i < questions.length; i++) {
+                const guess = document.getElementById(`prop${i+1}`).value || 'No guess';
+                outputHTML += `<p><strong>${questions[i]}:</strong> ${guess}</p>`;
+            }
+            
+            const tiebreaker = document.getElementById('tiebreaker').value || 'No tiebreaker guess';
+            outputHTML += `<p><strong>Tie Breaker - Total points scored in the game (exact number):</strong> ${tiebreaker}</p>`;
+            
+            document.getElementById('result').innerHTML = outputHTML;
+            
+            // Clear form after submission
+            document.getElementById('propForm').reset();
+        });
+    </script>
+</body>
+</html>
